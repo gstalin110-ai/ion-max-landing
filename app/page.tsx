@@ -60,7 +60,7 @@ export default function Home() {
       <nav className="fixed top-0 left-0 right-0 z-50 border-b border-sky-900/10 bg-white/80 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-6">
           <div className="flex items-center gap-3">
-            <Image src="/logo.png" alt="IÓN MAX" width={40} height={40} className="h-10 w-10 object-contain" />
+            <Image src="/logo-oscuro.png" alt="IÓN MAX" width={40} height={40} className="h-10 w-10 rounded-xl object-contain" />
             <span className="titulo-display text-xl font-extrabold tracking-[0.14em] text-slate-900">IÓN MAX - ULTIMATE</span>
           </div>
           <div className="flex items-center gap-2">
@@ -80,7 +80,7 @@ export default function Home() {
       <section className="relative overflow-hidden px-4 pb-16 pt-32 sm:px-6 sm:pb-24 sm:pt-40">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(14,165,233,0.18),transparent_55%)]" />
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_80%_60%,rgba(59,130,246,0.10),transparent_50%)]" />
-        <Image src="/logo.png" alt="" width={640} height={640} className="marca-fondo" aria-hidden="true" />
+        <Image src="/logo-agua.png" alt="" width={640} height={640} className="marca-fondo" aria-hidden="true" />
         <div className="relative mx-auto max-w-3xl text-center">
           <div className="hero-entrada mb-6 inline-flex items-center gap-2 rounded-full border border-sky-600/25 bg-sky-600/[0.07] px-4 py-1.5" style={{ '--hero-delay': '0ms' } as CSSProperties}>
             <BadgeCheck size={14} className="text-sky-600" />
@@ -233,7 +233,7 @@ export default function Home() {
       {/* CTA final */}
       <section className="px-4 pb-20 sm:px-6">
         <div className="relative mx-auto max-w-3xl overflow-hidden rounded-3xl border border-sky-600/20 bg-gradient-to-br from-sky-600/[0.08] to-sky-100/60 p-8 text-center shadow-sm sm:p-12">
-          <Image src="/logo.png" alt="" width={400} height={400} className="marca-fondo" style={{ opacity: 0.08 }} aria-hidden="true" />
+          <Image src="/logo-agua.png" alt="" width={400} height={400} className="marca-fondo" style={{ opacity: 0.08 }} aria-hidden="true" />
           <h2 className="titulo-display mb-3 text-2xl text-slate-900 sm:text-3xl">Tu tienda empieza hoy</h2>
           <p className="mb-7 text-sm text-slate-600">Crea tu cuenta gratis, publica tus productos y comparte tu link. Sin instalar nada.</p>
           <div className="hero-entrada flex flex-col items-center justify-center gap-3 sm:flex-row" style={{ '--hero-delay': '360ms' } as CSSProperties}>
@@ -297,7 +297,7 @@ export default function Home() {
       <footer className="border-t border-sky-900/10 bg-sky-950 px-4 py-8 sm:px-6">
         <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 sm:flex-row">
           <div className="flex items-center gap-2.5">
-            <Image src="/logo.png" alt="IÓN MAX" width={28} height={28} className="h-7 w-7 rounded-md bg-white/90 object-contain p-0.5" />
+            <Image src="/logo-oscuro.png" alt="IÓN MAX" width={28} height={28} className="h-7 w-7 rounded-lg object-contain" />
             <span className="text-sm font-bold tracking-wide text-white">IÓN MAX</span>
           </div>
           <p className="text-xs text-sky-200/60">© <AnioActual /> IÓN MAX - ULTIMATE — Dedicados a Ecuador, próximamente más países. Todos los derechos reservados.</p>
