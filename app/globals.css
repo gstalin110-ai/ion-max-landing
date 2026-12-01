@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  --background: #000000;
-  --background-elevated: #121416;
-  --background-soft: rgba(18, 20, 22, 0.96);
+  --background: #eef6fc;
+  --background-elevated: #ffffff;
+  --background-soft: rgba(255, 255, 255, 0.96);
   --gold: #c4cbd3;
   --gold-strong: #c4cbd3;
   --olive: #48b86b;
-  --text: #f4f5f7;
-  --muted: #a6abb3;
-  --border: rgba(174, 181, 190, 0.12);
+  --text: #0f172a;
+  --muted: #475569;
+  --border: rgba(14, 116, 180, 0.14);
   --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
 
   /* Paleta oficial de marca IÓN MAX (fija) */
@@ -110,8 +110,8 @@ img {
 }
 
 ::selection {
-  background: rgba(196, 203, 211, 0.28);
-  color: #ffffff;
+  background: rgba(56, 189, 248, 0.35);
+  color: #0f172a;
 }
 
 /* Animación flotante sutil para badges destacados */
@@ -403,17 +403,17 @@ img {
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--tema-fondo, #090a0d);
+  background: var(--background);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(14, 116, 180, 0.28);
   border-radius: 9999px;
-  border: 2px solid #000000;
+  border: 2px solid #eef6fc;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.32);
+  background: rgba(14, 116, 180, 0.45);
 }
 
 .scrollbar-thin {
@@ -520,6 +520,23 @@ img {
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-entrada { opacity: 1; animation: none; }
+}
+
+/* ===== Brillo celeste animado en titulares ===== */
+@keyframes brillo-celeste {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+.texto-brillo-celeste {
+  background: linear-gradient(120deg, #0369a1 15%, #0284c7 38%, #0ea5e9 52%, #1d4ed8 68%, #075985 85%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: brillo-celeste 7s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .texto-brillo-celeste { animation: none; }
 }
 
 /* ===== Brillo dorado animado en titulares ===== */
