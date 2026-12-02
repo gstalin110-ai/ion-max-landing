@@ -11,6 +11,7 @@ import PopupEncuesta from './components/PopupEncuesta';
 import BotonInstalarPwa from './components/BotonInstalarPwa';
 
 const APP_URL = 'https://app.ionmaxultimate.com';
+const WHATSAPP_URL = `https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP_ADMIN ?? '593980887170'}`;
 
 const PARA_COMPRADORES = [
   { icono: ShoppingBag, titulo: 'Marketplace con miles de productos', texto: 'Explora el catálogo de tiendas de todo tipo: moda, tecnología, hogar, belleza y más.' },
@@ -274,7 +275,7 @@ export default function Home() {
             <div className="mt-3">
               <h3 className="text-sm font-bold text-slate-900">Contacto</h3>
               <a
-                href="https://wa.me/593980887170"
+                href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-1 inline-block text-sm text-slate-600 transition hover:text-sky-700"
@@ -300,14 +301,14 @@ export default function Home() {
             <Image src="/logo-oscuro.png" alt="IÓN MAX" width={28} height={28} className="h-7 w-7 rounded-lg object-contain" />
             <span className="text-sm font-bold tracking-wide text-white">IÓN MAX</span>
           </div>
-          <p className="text-xs text-sky-200/60">© <AnioActual /> IÓN MAX - ULTIMATE — Dedicados a Ecuador, próximamente más países. Todos los derechos reservados.</p>
+          <p className="text-xs text-sky-200/60">© <AnioActual /> IÓN MAX - ULTIMATE — Disponible en toda América — compra, vende y reserva. Todos los derechos reservados.</p>
           <div className="flex items-center gap-3">
             {ENLACES_SOCIALES.map((red) => (
               <a key={red.clave} href={red.href} target="_blank" rel="noopener noreferrer" aria-label={red.label} className="text-sky-200/60 transition hover:text-white" title="@ionmaxultimate">
                 {ICONOS_SOCIALES[red.clave]}
               </a>
             ))}
-            <a href="https://wa.me/593980887170" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp IÓN MAX" className="text-sky-200/60 transition hover:text-white" title="WhatsApp">
+            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp IÓN MAX" className="text-sky-200/60 transition hover:text-white" title="WhatsApp">
               <MessageCircle size={18} />
             </a>
           </div>

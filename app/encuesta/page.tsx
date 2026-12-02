@@ -14,7 +14,7 @@ const PREGUNTAS: { id: string; texto: string; opciones: string[] }[] = [
   { id: 'q3', texto: '¿Cuántos productos o servicios publicas?', opciones: ['1-5', '6-20', '21-50', '50+'] },
   { id: 'q4', texto: '¿Qué te motiva a vender online?', opciones: ['Más clientes', 'Ordenar pedidos', 'Profesionalizar imagen', 'Ingreso extra'] },
   { id: 'q5', texto: '¿Cuál es el mayor dolor de vender por WhatsApp?', opciones: ['Mensajes perdidos', 'Sin catálogo ordenado', 'No sé el total', 'Poca imagen profesional'] },
-  { id: 'q6', texto: '¿Compras online en Ecuador?', opciones: ['Sí, seguido', 'A veces', 'Rara vez', 'Nunca'] },
+  { id: 'q6', texto: '¿Compras online en tu país?', opciones: ['Sí, seguido', 'A veces', 'Rara vez', 'Nunca'] },
   { id: 'q7', texto: '¿Qué te hace confiar en una tienda online?', opciones: ['Fotos reales', 'Reseñas', 'Chat directo', 'Comprobante claro', 'Todos'] },
   { id: 'q8', texto: '¿Prefieres pagar?', opciones: ['Contra entrega', 'Transferencia', 'PayPal', 'Tarjeta'] },
   { id: 'q9', texto: '¿Qué categoría te interesa más?', opciones: ['Moda', 'Tecnología', 'Hogar', 'Belleza', 'Comida', 'Servicios'] },
