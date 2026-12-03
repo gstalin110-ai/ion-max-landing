@@ -181,7 +181,7 @@ function CardCatalogo({ i, grad }: { i: number; grad: string }) {
           <span className="nums-tabular text-[13px] font-extrabold text-white">${(19.99 + i * 8).toFixed(2)}</span>
           <span className="flex items-center gap-0.5 rounded border border-white/10 bg-white/5 px-1 py-0.5 text-[8px] font-bold text-slate-300">{i % 2 ? '♥' : '♡'}</span>
         </div>
-        <span className="rounded-lg bg-[#cfd5dc] py-1.5 text-center text-[8px] font-extrabold uppercase text-[#111318]">Pedir</span>
+        <span className="ma-shine rounded-lg bg-[#cfd5dc] py-1.5 text-center text-[8px] font-extrabold uppercase text-[#111318]">Pedir</span>
       </div>
     </div>
   );
@@ -262,7 +262,7 @@ function CardFeed({ i }: { i: number }) {
             <span className="text-[8px] text-slate-500">★ 4.{8 + (i % 2)} · {20 + i * 9} vendidos</span>
           </div>
           <div className="flex items-center gap-1">
-            <span className={`flex h-6 w-6 items-center justify-center rounded-full border text-[9px] ${liked ? 'border-red-400/50 bg-red-500/15 text-red-400' : 'border-white/15 bg-white/5 text-slate-400'}`}>{liked ? '♥' : '♡'}</span>
+            <span className={`ma-likepop flex h-6 w-6 items-center justify-center rounded-full border text-[9px] ${liked ? 'ma-pulse-soft border-red-400/50 bg-red-500/15 text-red-400' : 'border-white/15 bg-white/5 text-slate-400'}`}>{liked ? '♥' : '♡'}</span>
             <span className="flex h-6 items-center justify-center rounded-full border border-white/15 bg-white/5 px-2 text-[8px] text-slate-300">↗</span>
             <span className="flex h-6 items-center justify-center rounded-full border border-[#cfd5dc]/40 bg-[#cfd5dc]/10 px-3 text-[8px] font-bold tracking-wide text-[#cfd5dc]">Ver producto</span>
             <span className="flex h-6 items-center justify-center rounded-full bg-[#cfd5dc] px-3 text-[8px] font-extrabold uppercase text-[#111318]">Pedir</span>
@@ -275,11 +275,27 @@ function CardFeed({ i }: { i: number }) {
 
 function EscenaRedGeneral() {
   return (
-    <div className="flex h-full flex-col">
+    <div className="relative flex h-full flex-col">
       <PillNav activa="catalogo" />
       <SearchBar />
+      {/* toasts de actividad en vivo */}
+      <div className="pointer-events-none absolute right-3 top-14 z-10 flex w-[190px] flex-col gap-1.5">
+        <div className="ma-toast flex items-center gap-2 rounded-xl border border-white/10 bg-[#14161a]/95 px-2.5 py-2 shadow-xl" style={{ animationDelay: '1s' }}>
+          <span className="text-sm">🛒</span><div><p className="text-[8px] font-bold text-white">Nuevo pedido</p><p className="text-[7px] text-slate-500">hace 1 min</p></div>
+        </div>
+        <div className="ma-toast flex items-center gap-2 rounded-xl border border-white/10 bg-[#14161a]/95 px-2.5 py-2 shadow-xl" style={{ animationDelay: '2.4s' }}>
+          <span className="text-sm">❤️</span><div><p className="text-[8px] font-bold text-white">+24 me gusta</p><p className="text-[7px] text-slate-500">esta hora</p></div>
+        </div>
+        <div className="ma-toast flex items-center gap-2 rounded-xl border border-white/10 bg-[#14161a]/95 px-2.5 py-2 shadow-xl" style={{ animationDelay: '3.6s' }}>
+          <span className="text-sm">✨</span><div><p className="text-[8px] font-bold text-white">Tienda subida a Top</p><p className="text-[7px] text-slate-500">Ranking</p></div>
+        </div>
+      </div>
       <div className="ma-scroll flex flex-1 flex-col gap-2.5 overflow-hidden p-3.5 pt-2">
         <CardFeed i={0} /><CardFeed i={1} /><CardFeed i={2} /><CardFeed i={3} /><CardFeed i={4} /><CardFeed i={5} />
+      </div>
+      {/* contador de resultados */}
+      <div className="border-t border-white/10 bg-[#0d0d12] px-4 py-1.5 text-[8px] text-slate-500">
+        <span className="nums-tabular font-bold text-[#cfd5dc]">1,248</span> productos · <span className="text-emerald-400">●</span> 312 tiendas activas
       </div>
     </div>
   );
@@ -349,7 +365,7 @@ function EscenaRanking() {
       <div className="ma-scroll flex flex-1 flex-col gap-2 overflow-hidden p-3.5 pt-2">
         <div className="grid grid-cols-3 gap-2.5">
           {top.map((t, i) => (
-            <div key={i} className={`ma-card flex flex-col items-center gap-1.5 rounded-2xl border p-3 text-center ${i === 0 ? 'border-amber-400/40 bg-amber-400/5' : 'border-white/10 bg-[#14161a]'}`} style={{ animationDelay: `${i * 0.1}s` }}>
+            <div key={i} className={`ma-card ma-shine flex flex-col items-center gap-1.5 rounded-2xl border p-3 text-center ${i === 0 ? 'border-amber-400/40 bg-amber-400/5' : 'border-white/10 bg-[#14161a]'}`} style={{ animationDelay: `${i * 0.1}s` }}>
               <span className="text-xl">{t.medal}</span>
               <span className={`h-10 w-10 rounded-xl bg-gradient-to-br ${t.g}`} />
               <p className="truncate text-[9px] font-bold text-white">{t.n}</p>
@@ -381,6 +397,17 @@ function EscenaPedido() {
       </div>
       {/* modal real de pedido confirmado */}
       <div className="ma-modal relative w-[380px] rounded-3xl border border-white/10 bg-[#14161a] p-6 text-white shadow-2xl">
+        {/* confeti */}
+        {Array.from({ length: 14 }).map((_, i) => (
+          <span key={i} className="ma-confeti pointer-events-none absolute left-1/2 top-10 h-1.5 w-1.5 rounded-full"
+            style={{
+              background: ['#34d399', '#cfd5dc', '#fbbf24', '#60a5fa', '#f472b6'][i % 5],
+              ['--dx' as string]: `${(i - 7) * 22}px`,
+              ['--dy' as string]: `${-30 - (i % 4) * 18}px`,
+              ['--rot' as string]: `${(i * 53) % 360}deg`,
+              animationDelay: `${0.9 + i * 0.05}s`,
+            } as React.CSSProperties} />
+        ))}
         <button className="absolute right-4 top-4 rounded-full bg-white/5 p-1.5 text-slate-400">✕</button>
         <svg className="mb-3 h-10 w-10 text-[#cfd5dc]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
         <p className="text-[9px] font-bold uppercase tracking-[0.25em] text-[#cfd5dc]">Pedido guardado</p>
@@ -408,9 +435,13 @@ function EscenaChat() {
       </div>
       <div className="relative flex-1 space-y-2.5 overflow-hidden p-4">
         <div className="ma-burbuja1 ml-auto w-fit max-w-[75%] rounded-2xl rounded-br-sm border border-emerald-400/30 bg-emerald-500/15 px-3 py-2 text-[9px] text-emerald-100">Hola 👋 ¿El producto sigue disponible?</div>
-        <div className="ma-burbuja2 w-fit max-w-[75%] rounded-2xl rounded-bl-sm border border-white/10 bg-white/5 px-3 py-2 text-[9px] text-slate-200">¡Hola! Sí, claro ✅ Te lo aparto</div>
-        <div className="ma-burbuja3 ml-auto w-fit max-w-[75%] rounded-2xl rounded-br-sm border border-emerald-400/30 bg-emerald-500/15 px-3 py-2 text-[9px] text-emerald-100">Perfecto, ¿cómo pago?</div>
-        <div className="ma-burbuja4 w-fit max-w-[75%] rounded-2xl rounded-bl-sm border border-white/10 bg-white/5 px-3 py-2 text-[9px] text-slate-200">📦 Transferencia o contra entrega — tú eliges</div>
+        <div className="ma-burbuja2 w-fit max-w-[75%] rounded-2xl rounded-bl-sm border border-white/10 bg-white/5 px-3 py-2 text-[9px] text-slate-200">¡Hola! Sí, claro ✅ Te lo aparto <span className="ml-1 text-[7px] text-slate-500">✓✓</span></div>
+        <div className="ma-burbuja3 ml-auto w-fit max-w-[75%] rounded-2xl rounded-br-sm border border-emerald-400/30 bg-emerald-500/15 px-3 py-2 text-[9px] text-emerald-100">Perfecto, ¿cómo pago? <span className="ml-1 text-[7px] text-emerald-300">✓✓</span></div>
+        {/* indicador escribiendo… */}
+        <div className="ma-burbuja4 ma-escribiendo flex w-fit items-center gap-1 rounded-2xl rounded-bl-sm border border-white/10 bg-white/5 px-3 py-2.5">
+          <span className="h-1.5 w-1.5 rounded-full bg-slate-400" /><span className="h-1.5 w-1.5 rounded-full bg-slate-400" /><span className="h-1.5 w-1.5 rounded-full bg-slate-400" />
+        </div>
+        <div className="w-fit max-w-[75%] rounded-2xl rounded-bl-sm border border-white/10 bg-white/5 px-3 py-2 text-[9px] text-slate-200">📦 Transferencia o contra entrega — tú eliges</div>
         <div className="absolute bottom-3 left-3 right-3 flex items-center gap-2">
           <div className="flex-1 rounded-full border border-white/10 bg-white/5 px-3.5 py-2 text-[8px] text-slate-500">Escribe un mensaje…</div>
           <div className="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-400 text-[10px] font-extrabold text-emerald-950">➤</div>
@@ -422,9 +453,21 @@ function EscenaChat() {
 
 function EscenaCta() {
   return (
-    <div className="relative flex h-full flex-col items-center justify-center gap-5 overflow-hidden bg-[#04050a] px-8 text-center">
+    <div className="relative flex h-full flex-col items-center justify-center gap-4 overflow-hidden bg-[#04050a] px-8 text-center">
       <div className="pointer-events-none absolute -left-24 top-0 h-72 w-72 rounded-full bg-emerald-500/15 blur-[100px]" />
       <div className="pointer-events-none absolute -right-24 bottom-0 h-72 w-72 rounded-full bg-sky-500/15 blur-[100px]" />
+      {/* tarjetas de producto flotando alrededor */}
+      {GRADS.slice(0, 4).map((g, i) => (
+        <div key={i} className="ma-float pointer-events-none absolute hidden rounded-xl border border-white/10 bg-[#14161a] p-1.5 shadow-xl md:block"
+          style={{
+            width: 74, animationDelay: `${i * 0.6}s`,
+            left: `${12 + i * 24}%`, top: i % 2 ? '12%' : '78%',
+          }}>
+          <div className={`h-10 w-full rounded-lg bg-gradient-to-br ${g}`} />
+          <div className="mt-1 h-1 w-8 rounded bg-white/20" />
+          <div className="mt-0.5 h-1 w-5 rounded bg-[#cfd5dc]/40" />
+        </div>
+      ))}
       <Image src="/logo.png" alt="IÓN MAX" width={58} height={58} className="ma-logo-pop h-14 w-14 object-contain drop-shadow-[0_0_40px_rgba(52,211,153,0.5)]" />
       <div>
         <h3 className="text-xl font-extrabold text-white sm:text-2xl">Crea tu cuenta gratis</h3>
@@ -544,6 +587,16 @@ export default function MarketAnimation() {
         @keyframes ma-ripple{0%,100%{opacity:0;transform:translate(-50%,-50%) scale(.4)}50%{opacity:.9;transform:translate(-50%,-50%) scale(1.1)}}
         @keyframes ma-fadein{0%{opacity:0;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
         @keyframes ma-glow{0%,100%{opacity:.45}50%{opacity:1}}
+        @keyframes ma-cam{0%{transform:scale(1) translate(0,0)}100%{transform:scale(1.045) translate(-0.6%,-0.8%)}}
+        @keyframes ma-wipe{0%{transform:translateX(-110%) skewX(-12deg)}100%{transform:translateX(240%) skewX(-12deg)}}
+        @keyframes ma-toast{0%{transform:translateX(120%);opacity:0}12%{transform:translateX(0);opacity:1}82%{transform:translateX(0);opacity:1}100%{transform:translateX(120%);opacity:0}}
+        @keyframes ma-likepop{0%{transform:scale(1)}40%{transform:scale(1.5)}100%{transform:scale(1)}}
+        @keyframes ma-press{0%,100%{transform:scale(1)}50%{transform:scale(.93)}}
+        @keyframes ma-confeti{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--rot));opacity:0}}
+        @keyframes ma-escribiendo{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-3px);opacity:1}}
+        @keyframes ma-float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-12px) rotate(2deg)}}
+        @keyframes ma-shine{0%{transform:translateX(-120%) skewX(-20deg)}100%{transform:translateX(240%) skewX(-20deg)}}
+        @keyframes ma-pulse-soft{0%,100%{opacity:.5}50%{opacity:1}}
         .ma-logo-pop{animation:ma-logo-pop 1.3s cubic-bezier(.2,1.4,.4,1) both}
         .ma-titulo{animation:ma-titulo 1s cubic-bezier(.2,1.2,.3,1) .5s both}
         .ma-subtitulo{animation:ma-sub 1.1s ease 1s both}
@@ -570,6 +623,19 @@ export default function MarketAnimation() {
         .ma-escena{animation:ma-fadein .35s ease both}
         .ma-vineta{background:radial-gradient(ellipse at center,transparent 50%,rgba(0,0,0,.55) 100%)}
         .ma-browser{animation:ma-card .6s cubic-bezier(.2,1,.3,1) both}
+        .ma-cam{animation:ma-cam 10s ease-in-out infinite alternate}
+        .ma-wipe{animation:ma-wipe .55s cubic-bezier(.6,0,.3,1) both}
+        .ma-toast{animation:ma-toast 3.4s ease both}
+        .ma-likepop{animation:ma-likepop .45s cubic-bezier(.2,1.6,.4,1) both}
+        .ma-press{animation:ma-press .18s ease both}
+        .ma-confeti{animation:ma-confeti 1s cubic-bezier(.1,.8,.3,1) both}
+        .ma-escribiendo span{animation:ma-escribiendo 1.2s ease-in-out infinite}
+        .ma-escribiendo span:nth-child(2){animation-delay:.15s}
+        .ma-escribiendo span:nth-child(3){animation-delay:.3s}
+        .ma-float{animation:ma-float 4s ease-in-out infinite}
+        .ma-pulse-soft{animation:ma-pulse-soft 2.4s ease-in-out infinite}
+        .ma-shine{position:relative;overflow:hidden}
+        .ma-shine::after{content:'';position:absolute;top:0;bottom:0;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.14),transparent);animation:ma-shine 2.8s ease-in-out infinite}
       `}</style>
 
       <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#04050a] shadow-[0_40px_120px_rgba(0,0,0,0.8)]">
@@ -578,13 +644,20 @@ export default function MarketAnimation() {
           {sonidoOn ? '🔊' : '🔇'}
         </button>
 
-        <div className="relative aspect-video w-full">
+        <div className="relative aspect-video w-full overflow-hidden">
+          {/* auroras ambientales detrás del browser */}
+          <div className="pointer-events-none absolute -left-24 top-1/4 h-72 w-72 rounded-full bg-emerald-500/10 blur-[100px] ma-aurora1" />
+          <div className="pointer-events-none absolute -right-24 bottom-1/4 h-72 w-72 rounded-full bg-sky-500/10 blur-[100px] ma-aurora2" />
           <div className="pointer-events-none absolute inset-0 opacity-[0.04]" style={{ backgroundImage: 'radial-gradient(rgba(255,255,255,0.9) 1px,transparent 1px)', backgroundSize: '3px 3px' }} />
-          <div key={escena} className="ma-escena absolute inset-0">
-            <div className="flex h-full items-center justify-center p-3 sm:p-5">
-              <div className="h-full w-full max-w-6xl">{contenido}</div>
+          <div className="ma-cam absolute inset-0">
+            <div key={escena} className="ma-escena absolute inset-0">
+              <div className="flex h-full items-center justify-center p-3 sm:p-5">
+                <div className="h-full w-full max-w-6xl">{contenido}</div>
+              </div>
             </div>
           </div>
+          {/* barrido de transición cinematográfico */}
+          <div key={`wipe-${escena}`} className="ma-wipe pointer-events-none absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-white/[0.07] to-transparent" />
           <CursorFalso escena={escena} />
           <div className="ma-vineta pointer-events-none absolute inset-0" />
         </div>
