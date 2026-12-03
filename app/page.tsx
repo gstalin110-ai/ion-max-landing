@@ -10,6 +10,7 @@ import {
 import AnioActual from './AnioActual';
 import PopupEncuesta from './components/PopupEncuesta';
 import BotonInstalarPwa from './components/BotonInstalarPwa';
+import MarketAnimation from './components/MarketAnimation';
 
 const APP_URL = 'https://app.ionmaxultimate.com';
 const WHATSAPP_URL = `https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP_ADMIN ?? '593980887170'}`;
@@ -393,6 +394,17 @@ export default function Home() {
       </section>
 
       {/* ===== CTA final ===== */}
+      {/* ===== Demo animada ===== */}
+      <section className="relative px-4 pb-24 sm:px-6 sm:pb-28">
+        <div className="mx-auto max-w-3xl">
+          <div className="mb-10 text-center">
+            <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.3em] text-gold-400">Míralo en acción</p>
+            <h2 className="titulo-display texto-brillo-dorado text-3xl sm:text-5xl">Así funciona IÓN MAX</h2>
+          </div>
+          <MarketAnimation />
+        </div>
+      </section>
+
       <section className="relative px-4 pb-24 sm:px-6">
         <div className="relative mx-auto max-w-4xl overflow-hidden rounded-3xl border border-gold-400/25 bg-gradient-to-br from-gold-500/[0.1] via-white/[0.03] to-blue-500/[0.08] p-10 text-center shadow-[0_0_100px_rgba(196,203,211,0.1)] backdrop-blur-sm sm:p-16">
           <div className="pointer-events-none absolute -top-24 left-1/2 h-48 w-[130%] -translate-x-1/2 rounded-full bg-gold-500/20 blur-3xl" />
