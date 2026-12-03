@@ -262,7 +262,7 @@ function CardFeed({ i }: { i: number }) {
             <span className="text-[8px] text-slate-500">★ 4.{8 + (i % 2)} · {20 + i * 9} vendidos</span>
           </div>
           <div className="flex items-center gap-1">
-            <span className={`ma-likepop flex h-6 w-6 items-center justify-center rounded-full border text-[9px] ${liked ? 'ma-pulse-soft border-red-400/50 bg-red-500/15 text-red-400' : 'border-white/15 bg-white/5 text-slate-400'}`}>{liked ? '♥' : '♡'}</span>
+            <span className={`ma-likepop flex h-6 w-6 items-center justify-center rounded-full border text-[9px] ${liked ? 'ma-pulse-soft border-red-400/50 bg-red-500/15 text-red-400' : 'border-white/15 bg-white/5 text-slate-400'}`} style={{ animationDelay: `${0.5 + i * 0.6}s` }}>{liked ? '♥' : '♡'}</span>
             <span className="flex h-6 items-center justify-center rounded-full border border-white/15 bg-white/5 px-2 text-[8px] text-slate-300">↗</span>
             <span className="flex h-6 items-center justify-center rounded-full border border-[#cfd5dc]/40 bg-[#cfd5dc]/10 px-3 text-[8px] font-bold tracking-wide text-[#cfd5dc]">Ver producto</span>
             <span className="flex h-6 items-center justify-center rounded-full bg-[#cfd5dc] px-3 text-[8px] font-extrabold uppercase text-[#111318]">Pedir</span>
@@ -526,14 +526,21 @@ export default function MarketAnimation() {
   const sonido = useSonido();
   const escenaRef = useRef(-1);
   const introSonada = useRef(false);
+  // Modo frame (MP4): ?maframe=1 congela el RAF y expone seek manual
+  const frozen = typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('maframe');
 
   useEffect(() => {
+    if (frozen) {
+      (window as unknown as { __maSeek?: (v: number) => void }).__maSeek = (v: number) => setT(v);
+      (window as unknown as { __maReady?: boolean }).__maReady = true;
+      return;
+    }
     const inicio = performance.now();
     let raf = 0;
     const tick = (now: number) => { setT(((now - inicio) / 1000) % DURACION); raf = requestAnimationFrame(tick); };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, []);
+  }, [frozen]);
 
   const escena = escenaActual(t);
 
@@ -552,6 +559,9 @@ export default function MarketAnimation() {
   }, [escena, sonido, sonidoOn]);
 
   const progreso = (t / DURACION) * 100;
+  // En modo frame: offset dentro de la escena → delay negativo para
+  // que TODAS las animaciones CSS aparezcan en su fase correcta
+  const offsetEscena = Math.max(0, t - ESCENAS[escena].ini);
 
   const contenido = escena === 0 ? <EscenaIntro />
     : escena === 8 ? <EscenaCta />
@@ -568,7 +578,10 @@ export default function MarketAnimation() {
     );
 
   return (
-    <div className="relative">
+    <div className="relative" suppressHydrationWarning>
+      {frozen && (
+        <style>{`.ma-escena,.ma-escena *,.ma-cursor,.ma-wipe{animation-delay:-${offsetEscena.toFixed(3)}s !important}`}</style>
+      )}
       <style>{`
         @keyframes ma-logo-pop{0%{transform:scale(.3) rotate(-10deg);opacity:0}60%{transform:scale(1.15) rotate(3deg);opacity:1}100%{transform:scale(1) rotate(0);opacity:1}}
         @keyframes ma-titulo{0%{transform:translateY(110%);opacity:0}100%{transform:translateY(0);opacity:1}}
@@ -639,10 +652,12 @@ export default function MarketAnimation() {
       `}</style>
 
       <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#04050a] shadow-[0_40px_120px_rgba(0,0,0,0.8)]">
+        {!frozen && (
         <button type="button" onClick={() => { sonido.asegurar(); setSonidoOn((v) => { const nv = !v; if (nv) sonido.intro(); return nv; }); }}
           className="absolute left-4 top-4 z-30 flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-black/70 text-sm backdrop-blur transition hover:scale-110 hover:bg-black/90" aria-label="Sonido">
           {sonidoOn ? '🔊' : '🔇'}
         </button>
+        )}
 
         <div className="relative aspect-video w-full overflow-hidden">
           {/* auroras ambientales detrás del browser */}
