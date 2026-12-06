@@ -20,7 +20,7 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: "IÓN MAX - ULTIMATE",
-  description: "IÓN MAX - Marketplace de compras y servicios. Compra, vende y reserva — disponible en toda América.",
+  description: "IÓN MAX - Marketplace de compras y servicios. Compra, vende y reserva — disponible en América.",
   metadataBase: new URL("https://ionmaxultimate.com"),
   alternates: {
     canonical: "https://ionmaxultimate.com",
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "IÓN MAX - ULTIMATE",
-    description: "IÓN MAX - Marketplace de compras y servicios. Compra, vende y reserva — disponible en toda América.",
+    description: "IÓN MAX - Marketplace de compras y servicios. Compra, vende y reserva — disponible en América.",
     url: "https://ionmaxultimate.com",
     siteName: "IÓN MAX",
     images: [
@@ -57,7 +57,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "IÓN MAX - ULTIMATE",
-    description: "IÓN MAX - Marketplace de compras y servicios. Compra, vende y reserva — disponible en toda América.",
+    description: "IÓN MAX - Marketplace de compras y servicios. Compra, vende y reserva — disponible en América.",
     images: ["/logo.png"],
   },
 };

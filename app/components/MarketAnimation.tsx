@@ -477,7 +477,7 @@ function EscenaCta() {
         <div className="ma-boton-cta rounded-xl bg-emerald-400 py-3 text-center text-[11px] font-extrabold uppercase tracking-wide text-emerald-950">Crear cuenta gratis</div>
         <div className="rounded-xl border border-white/15 bg-white/5 py-3 text-center text-[11px] font-bold text-slate-200">Descargar la app</div>
       </div>
-      <p className="text-[9px] text-slate-600">app.ionmaxultimate.com · Disponible en toda América</p>
+      <p className="text-[9px] text-slate-600">app.ionmaxultimate.com · Disponible en América</p>
     </div>
   );
 }
@@ -509,11 +509,11 @@ function CursorFalso({ escena }: { escena: number }) {
 
 /* ================= PRINCIPAL ================= */
 const CAPTIONS = [
-  'La marca que conecta continentes',
+  'La marca que conecta compradores y vendedores',
   'Crea tu cuenta en segundos',
   'Red General — feed en tiempo real',
   'Catálogo en cuadros, miles de productos',
-  'Tiendas verificadas en toda América',
+  'Tiendas verificadas en América',
   'Ranking de los mejores vendedores',
   'Pide en segundos, pago por WhatsApp',
   'Chat directo con el vendedor',

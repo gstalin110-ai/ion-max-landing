@@ -4,7 +4,7 @@ import { SECCIONES_POLITICAS } from '@/lib/politicas-datos';
 
 export const metadata = {
   title: 'Políticas de IÓN MAX',
-  description: 'Términos y políticas de IÓN MAX: marketplace de tiendas independientes en toda América.',
+  description: 'Términos y políticas de IÓN MAX: marketplace de tiendas independientes en América.',
 };
 
 export default function PoliticasPage() {

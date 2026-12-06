@@ -147,7 +147,7 @@ function MockupApp() {
             </div>
             <div className="mt-4 flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3">
               <div className="flex items-center gap-2 text-[10px] text-slate-400"><TrendingUp size={12} className="text-emerald-400" /> +2.4k productos esta semana</div>
-              <div className="flex items-center gap-1.5 text-[10px] text-slate-500"><MapPin size={11} /> Toda América</div>
+              <div className="flex items-center gap-1.5 text-[10px] text-slate-500"><MapPin size={11} /> América</div>
             </div>
           </div>
         </div>
@@ -215,7 +215,7 @@ export default function Home() {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
             </span>
-            <span className="text-xs font-semibold tracking-wide text-gold-200">Marketplace en vivo · Toda América</span>
+            <span className="text-xs font-semibold tracking-wide text-gold-200">Marketplace en vivo</span>
           </div>
           <h1 className="hero-entrada titulo-display mb-7 text-[2.75rem] leading-[1.02] sm:text-7xl lg:text-[5.2rem]" style={{ '--hero-delay': '120ms' } as CSSProperties}>
             <span className="texto-degradado-hero">Todo tu comercio,</span>
@@ -223,8 +223,7 @@ export default function Home() {
             <span className="texto-brillo-dorado">en una sola app</span>
           </h1>
           <p className="hero-entrada mx-auto mb-10 max-w-2xl text-base leading-relaxed text-slate-400 sm:text-lg" style={{ '--hero-delay': '240ms' } as CSSProperties}>
-            IÓN MAX conecta compradores con negocios de todo tipo.
-            Explora productos, agenda servicios y vende con tu propia tienda online — gratis, desde cualquier navegador.
+            IÓN MAX es la app de compras y ventas: un marketplace donde encuentras productos y servicios de negocios reales, hablas directo con el vendedor por chat y compras con reserva o entrega a domicilio — todo gratis, desde cualquier navegador.
           </p>
           <div className="hero-entrada flex flex-col items-center justify-center gap-3 sm:flex-row" style={{ '--hero-delay': '360ms' } as CSSProperties}>
             <Link
@@ -481,7 +480,7 @@ export default function Home() {
             <Image src="/logo.png" alt="IÓN MAX" width={26} height={26} className="h-7 w-7 rounded-lg object-contain" />
             <span className="text-sm font-bold tracking-wide text-white">IÓN MAX</span>
           </div>
-          <p className="text-center text-xs text-slate-500">© <AnioActual /> IÓN MAX - ULTIMATE — Disponible en toda América — compra, vende y reserva. Todos los derechos reservados.</p>
+          <p className="text-center text-xs text-slate-500">© <AnioActual /> IÓN MAX - ULTIMATE — Disponible en América — compra, vende y reserva. Todos los derechos reservados.</p>
           <div className="flex items-center gap-4">
             {ENLACES_SOCIALES.map((red) => (
               <a key={red.clave} href={red.href} target="_blank" rel="noopener noreferrer" aria-label={red.label} className="text-slate-500 transition hover:text-white" title="@ionmaxultimate">
