@@ -74,7 +74,7 @@ export const SECCIONES_POLITICAS: { titulo: string; texto: string[] }[] = [
       'Tu privacidad es importante para nosotros. Recopilamos solo los datos necesarios para que IÓN MAX funcione: tu cuenta, lo que publicas y tus pedidos. Nunca compartimos tus datos personales con terceros sin tu consentimiento.',
       'Los perfiles públicos de tienda muestran únicamente la información que tú decides publicar. Tus correos y datos privados están siempre protegidos.',
       'Puedes eliminar tu cuenta en cualquier momento desde el panel privado. La eliminación borra tus datos de forma permanente, salvo lo que la ley exija conservar (por ejemplo, registros de pagos).',
-      'Cumplimos con las leyes de protección de datos de cada país donde operamos. Puedes ejercer tus derechos de acceso, rectificación, eliminación y oposición contactando al administrador.',
+      'Cumplimos con las leyes de protección de datos de cada país donde operamos. Puedes ejercer tus derechos de acceso, rectificación, eliminación y oposición escribiendo a ionmaxultimate@gmail.com.',
       'Usamos cookies y almacenamiento del navegador para mejorar tu experiencia: sesión activa, preferencias y medir el uso de la app de forma anónima.',
       'ION MAX está disponible en toda América y sirve a compradores y vendedores de todos los países del continente.',
     ],
@@ -94,7 +94,7 @@ export const SECCIONES_POLITICAS: { titulo: string; texto: string[] }[] = [
     texto: [
       'ION MAX trabaja constantemente para mejorar la plataforma y garantizar la mejor experiencia para todos. Estamos aquí para ayudarte a comprar y vender con confianza.',
       'ION MAX se proporciona "tal cual". Podemos actualizar estos términos en cualquier momento; los cambios se publicarán en esta página y entrarán en vigor al publicarse.',
-      'Para dudas sobre estos términos o sobre tu cuenta, usa la sección de Mensajes del panel o contacta al administrador de IÓN MAX.',
+      'Para dudas sobre estos términos o sobre tu cuenta, usa la sección de Mensajes del panel o escribe a ionmaxultimate@gmail.com.',
     ],
   },
 ];

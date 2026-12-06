@@ -456,6 +456,12 @@ export default function Home() {
               >
                 WhatsApp: 098 088 7170
               </a>
+              <a
+                href="mailto:ionmaxultimate@gmail.com"
+                className="mt-1 block text-sm text-slate-400 transition hover:text-gold-200"
+              >
+                ionmaxultimate@gmail.com
+              </a>
             </div>
             <div className="mt-5 flex items-center justify-center gap-5">
               {ENLACES_SOCIALES.map((red) => (
