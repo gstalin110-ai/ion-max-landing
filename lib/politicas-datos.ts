@@ -64,7 +64,7 @@ export const SECCIONES_POLITICAS: { titulo: string; texto: string[] }[] = [
     titulo: '7. Planes y programa de referidos',
     texto: [
       'Los planes otorgan beneficios especiales: más visibilidad, herramientas avanzadas y límites ampliados. Los días de plan obtenidos por referidos son acumulables y puedes activarlos cuando quieras.',
-      'El programa de referidos premia a ambas partes por cada cuenta nueva registrada con un enlace de invitación válido. IÓN MAX puede suspender cuentas que abusen del programa.',
+      'Quien comparte su enlace de invitación recibe 5 días de Pro por cada cuenta nueva registrada con ese enlace. Las invitaciones son ilimitadas y los días se acumulan. IÓN MAX puede suspender cuentas que abusen del programa.',
       'ION MAX puede mejorar, limitar o finalizar beneficios de planes y referidos avisando en la plataforma.',
     ],
   },
