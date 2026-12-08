@@ -191,6 +191,7 @@ export default function Home() {
             <a href="#compradores" className="transition hover:text-white">Compradores</a>
             <a href="#vendedores" className="transition hover:text-white">Vendedores</a>
             <a href="#como-funciona" className="transition hover:text-white">Cómo funciona</a>
+            <Link href="/guia" className="transition hover:text-white">Guía vendedor</Link>
             <a href="/encuesta" className="transition hover:text-white">Comunidad</a>
           </div>
           <div className="flex items-center gap-2">
