@@ -23,7 +23,7 @@ const FEATURES_BENTO = [
   {
     icono: Store, grande: true,
     titulo: 'Tu tienda online en minutos',
-    texto: 'Catálogo con fotos, precios y descripción profesional. Tu link único para compartir por WhatsApp o redes sociales. Sin comisiones por publicar.',
+    texto: 'Catálogo con fotos, precios y descripción profesional. Tu enlace personalizado para compartir por WhatsApp o redes — tu valla publicitaria digital que genera visitas y clientes. Sin comisiones por publicar.',
     extra: '63 categorías de negocio con herramientas a la medida',
   },
   {

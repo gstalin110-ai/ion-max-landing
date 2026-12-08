@@ -84,12 +84,14 @@ const PASOS_VENDEDOR = [
   {
     icono: TrendingUp,
     numero: '06',
-    titulo: 'Haz crecer tu tienda',
-    texto: 'Comparte tu link de tienda y tu link de referido. Cada persona que se registre con tu link de referido te da 5 días Pro gratis — se acumulan sin límite. Sube historias y haz lives para que tu tienda aparezca primero en el feed.',
+    titulo: 'Promociona tu tienda y gana clientes',
+    texto: 'Tu tienda tiene un enlace personalizado único — úsalo como tu valla publicitaria digital. Compártelo por WhatsApp, Instagram, TikTok, Facebook o donde estén tus clientes: cada clic es una visita a tu vitrina y cada visita puede ser una venta. También promociona productos sueltos con el botón compartir de cada publicación.',
     tips: [
-      'Los vendedores con más actividad aparecen primero en las recomendaciones',
-      'Las historias y lives son tu vitrina gratis: muéstralas a tus seguidores',
-      'Revisa "Clientes" para ver quién te compra y fidelizar con ofertas',
+      'Tu enlace se ve así: ionmaxultimate.com/vendedor/tu-nombre — ponlo en tu bio, estados y estados de WhatsApp',
+      'Cada producto tiene su propio enlace: compártelo directo en tus estados para generar visitas masivas',
+      'Las historias y lives te ponen primero en el feed — úsalos para mostrar novedades y ofertas',
+      'Tu link de referido suma 5 días Pro por cada persona que se registre — se acumulan sin límite',
+      'Vendedores con más actividad aparecen primero en las recomendaciones del marketplace',
     ],
   },
 ];
@@ -228,6 +230,58 @@ export default function GuiaVendedor() {
                     </div>
                   </div>
                 </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* ===== Tu tienda digital ===== */}
+      <section className="relative border-y border-white/[0.06] bg-white/[0.015] px-4 py-20 sm:px-6">
+        <div className="mx-auto max-w-5xl">
+          <div className="reveal mb-12 text-center">
+            <p className="etiqueta-lujo mb-3 text-gold-400">Tu tienda digital</p>
+            <h2 className="titulo-display text-2xl text-white sm:text-3xl">Un solo lugar para tu negocio completo</h2>
+            <p className="mx-auto mt-4 max-w-xl text-sm text-slate-400">
+              IÓN MAX no es solo un catálogo: es tu tienda digital — vitrina, caja registradora y canal de publicidad en un mismo lugar.
+            </p>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              {
+                icono: Share2,
+                titulo: 'Tu enlace personalizado',
+                texto: 'ionmaxultimate.com/vendedor/tu-nombre — tu dirección web propia, gratis para siempre. Ponla en tu bio, tarjetas y estados.',
+              },
+              {
+                icono: Camera,
+                titulo: 'Promociona cada producto',
+                texto: 'Cada publicación tiene botón de compartir. Pega el enlace en WhatsApp, historias o grupos: cada clic es una visita a tu tienda.',
+              },
+              {
+                icono: Users,
+                titulo: 'Visitas que se convierten',
+                texto: 'Quien llega desde tu enlace ve tu catálogo completo, te escribe por chat y compra sin instalar nada. Tu publicidad trabaja 24/7.',
+              },
+              {
+                icono: CalendarDays,
+                titulo: 'Presencia constante',
+                texto: 'Historias, lives y productos nuevos mantienen tu tienda visible en el feed del marketplace todos los días.',
+              },
+            ].map((c, i) => {
+              const Icono = c.icono;
+              return (
+                <div
+                  key={c.titulo}
+                  className="reveal rounded-2xl border border-white/[0.08] bg-white/[0.02] p-6"
+                  style={{ '--reveal-delay': `${i * 70}ms` } as CSSProperties}
+                >
+                  <span className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl border border-gold-400/30 bg-gold-500/[0.08] text-gold-300">
+                    <Icono size={20} />
+                  </span>
+                  <h3 className="text-sm font-bold text-white">{c.titulo}</h3>
+                  <p className="mt-2 text-[13px] leading-relaxed text-slate-400">{c.texto}</p>
+                </div>
               );
             })}
           </div>
