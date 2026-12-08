@@ -462,6 +462,54 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ===== Guía del vendedor ===== */}
+      <section className="relative border-t border-white/[0.06] px-4 py-20 sm:px-6">
+        <div className="reveal relative mx-auto max-w-5xl overflow-hidden rounded-3xl border border-gold-400/20 bg-gradient-to-br from-gold-500/[0.08] via-white/[0.02] to-transparent p-8 sm:p-12">
+          <div className="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-gold-500/15 blur-3xl" aria-hidden="true" />
+          <div className="relative grid items-center gap-8 lg:grid-cols-[1.2fr_1fr]">
+            <div>
+              <p className="etiqueta-lujo mb-3 text-gold-400">Para vendedores</p>
+              <h2 className="titulo-display text-2xl text-white sm:text-4xl">¿Nunca has vendido online?<br />Te enseñamos en 6 pasos</h2>
+              <p className="mt-4 max-w-md text-sm leading-relaxed text-slate-400">
+                Desde crear tu cuenta hasta cobrar tu primer pedido: guía completa con consejos, preguntas frecuentes y ejemplos reales. Gratis y en español.
+              </p>
+              <div className="mt-7 flex flex-wrap items-center gap-3">
+                <Link
+                  href="/guia"
+                  className="group inline-flex items-center justify-center gap-2 rounded-xl bg-gold-500 px-7 py-3.5 text-sm font-bold text-[#111318] shadow-[0_0_35px_rgba(196,203,211,0.25)] transition hover:bg-gold-400"
+                >
+                  Leer la guía gratis
+                  <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
+                </Link>
+                <Link
+                  href={`${APP_URL}/registro`}
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-7 py-3.5 text-sm font-semibold text-slate-200 transition hover:border-gold-400/40 hover:bg-white/[0.08] hover:text-white"
+                >
+                  Crear mi cuenta
+                </Link>
+              </div>
+            </div>
+            <ol className="grid gap-2.5">
+              {[
+                'Crea tu cuenta gratis',
+                'Configura tu tienda y perfil',
+                'Publica tu primer producto',
+                'Recibe y gestiona pedidos',
+                'Cobra con PayPal o contra entrega',
+                'Haz crecer tu tienda con referidos',
+              ].map((paso, i) => (
+                <li key={paso} className="flex items-center gap-3 rounded-xl border border-white/[0.07] bg-black/30 px-4 py-3 backdrop-blur-sm">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-gold-400/40 bg-gold-500/10 text-[11px] font-extrabold text-gold-300">
+                    {i + 1}
+                  </span>
+                  <span className="text-[13px] font-semibold text-slate-300">{paso}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </section>
+
       {/* ===== Footer ===== */}
       <footer className="relative border-t border-white/[0.06] bg-black px-4 py-10 sm:px-6">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-5 sm:flex-row">
