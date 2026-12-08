@@ -389,6 +389,17 @@ export default function Home() {
               </div>
             ))}
           </div>
+          <div className="reveal mt-12 text-center">
+            <Link
+              href="/guia"
+              className="group inline-flex items-center gap-2 rounded-xl border border-gold-400/30 bg-gold-500/[0.08] px-7 py-3.5 text-sm font-bold text-gold-200 transition hover:border-gold-400/60 hover:bg-gold-500/[0.15] hover:text-white"
+            >
+              <Store size={17} />
+              ¿Vendes? Guía completa paso a paso
+              <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
+            </Link>
+            <p className="mt-3 text-xs text-slate-500">6 pasos detallados, consejos de venta y preguntas frecuentes — gratis.</p>
+          </div>
         </div>
       </section>
 
