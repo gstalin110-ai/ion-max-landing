@@ -1,10 +1,15 @@
 'use client';
 
 import { useEffect } from 'react';
+import { usePathname } from 'next/navigation';
 
 // Observa todos los elementos .reveal y les agrega .is-visible
-// cuando entran en pantalla. Se monta una vez en el layout.
+// cuando entran en pantalla. Se re-escanea en cada navegación:
+// el layout persiste entre rutas y sin pathname en deps las páginas
+// abiertas con <Link> quedarían con todo en opacity: 0 (página "vacía").
 export default function AnimacionReveal() {
+  const pathname = usePathname();
+
   useEffect(() => {
     const elementos = document.querySelectorAll('.reveal:not(.is-visible)');
     if (elementos.length === 0) return;
@@ -23,7 +28,7 @@ export default function AnimacionReveal() {
 
     elementos.forEach((el) => observador.observe(el));
     return () => observador.disconnect();
-  }, []);
+  }, [pathname]);
 
   return null;
 }
