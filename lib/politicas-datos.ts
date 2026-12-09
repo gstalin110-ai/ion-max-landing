@@ -3,7 +3,7 @@
 //
 // NOTA PARA EL TITULAR: cuando definas la razón social o nombre legal de la
 // empresa, reemplaza este texto y un abogado debe revisar el documento.
-export const TITULAR_POLITICAS = 'el titular de la marca IÓN MAX';
+export const TITULAR_POLITICAS = 'el titular de la marca IÓN MAX ULTIMATE';
 
 export const TITULO_POLITICAS = 'Términos, condiciones y políticas de IÓN MAX';
 
