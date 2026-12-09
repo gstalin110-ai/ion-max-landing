@@ -26,7 +26,7 @@ export default function PoliticasPage() {
       <main className="mx-auto max-w-3xl rounded-lg bg-white px-6 py-10 shadow-[0_10px_40px_rgba(0,0,0,0.5)] sm:px-12 sm:py-14">
         {/* Encabezado del documento */}
         <div className="border-b-2 border-sky-600 pb-6 text-center">
-          <p className="text-2xl font-extrabold tracking-[0.2em] text-slate-900">IÓN MAX</p>
+          <p className="text-2xl font-extrabold tracking-[0.2em] text-slate-900">IÓN MAX <span className="text-sky-700">ULTIMATE</span></p>
           <p className="mt-1 text-sm font-bold uppercase tracking-[0.25em] text-sky-700">Tienda Online</p>
           <h2 className="mt-4 text-xl font-bold text-slate-900">Términos, condiciones y políticas</h2>
           <p className="mt-1 text-xs text-slate-500">Operado por {TITULAR_POLITICAS} · Última actualización: noviembre 2026</p>

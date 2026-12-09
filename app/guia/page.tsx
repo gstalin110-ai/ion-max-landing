@@ -142,7 +142,10 @@ export default function GuiaVendedor() {
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
           <Link href="/" className="flex items-center gap-3">
             <Image src="/logo.png" alt="IÓN MAX" width={38} height={38} className="h-9 w-9 rounded-xl object-contain" />
-            <span className="titulo-display text-lg font-extrabold tracking-[0.16em] text-white">IÓN MAX</span>
+            <span className="flex flex-col justify-center leading-none">
+              <span className="titulo-display text-lg font-extrabold tracking-[0.16em] text-white">IÓN MAX <span className="text-gold-300">ULTIMATE</span></span>
+              <span className="mt-0.5 hidden text-[8px] font-bold uppercase tracking-[0.3em] text-slate-500 sm:block">Tienda Online</span>
+            </span>
           </Link>
           <div className="hidden items-center gap-7 text-[13px] font-semibold text-slate-400 md:flex">
             <Link href="/" className="transition hover:text-white">Inicio</Link>
